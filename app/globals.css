@@ -91,7 +91,7 @@ footer{display:flex;gap:9px}
 .quickControls{grid-column:1/-1;display:flex;align-items:center;gap:6px}
 .quickControls small{flex:1;font-size:14px}
 .quickControls button{padding:8px 12px}
-#totals{font-variant-numeric:tabular-nums;margin-top:18px;padding:16px}
+#totals{font-variant-numeric:tabular-nums;margin-top:0;padding:0}
 #totals .row{padding:9px 6px;border-bottom:1px dashed #ddd8ea}
 #totals h2{margin:0;font-size:18px}
 #totals strong{font-size:22px;color:#5d40ab}

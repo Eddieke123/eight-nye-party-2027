@@ -23,11 +23,11 @@ function ExpenseFields({item}:{item:Item}){
   <label>实际花费（元）<input inputMode="decimal" name="amount" placeholder="待填写" defaultValue={item.cents==null?'':money(item.cents)}/></label>
  </div>
 }
-function Totals({items,me}:{items:Item[],me:string}){
+function Totals({items,me,onClose}:{items:Item[],me:string,onClose?:()=>void}){
  const total=items.reduce((sum,item)=>sum+(item.cents??0),0)
  const missing=items.filter(item=>item.cents==null).length
- return <article id="totals">
-  <div className="row"><h2>全员花费</h2><strong>¥{money(total)}</strong></div>
+ return <div id="totals">
+  <div className="row"><h2>全员花费</h2><div className="row"><strong>¥{money(total)}</strong>{onClose&&<button type="button" onClick={onClose}>关闭</button>}</div></div>
   <p>全部分类 · 已记 {items.length-missing} 项 · {missing} 项待填</p>
   {members.map(name=>{
    const paid=items.filter(item=>item.owner===name&&item.cents!=null)
@@ -36,7 +36,7 @@ function Totals({items,me}:{items:Item[],me:string}){
     <span>{name}{me===name?'（我）':''}</span><small>{paid.length} 笔</small><b>¥{money(sum)}</b>
    </div>
   })}
- </article>
+ </div>
 }
 function QuickExpense({item,busy,save}:{item:Item,busy:boolean,save:(item:Item,data:FormData)=>Promise<boolean>}){
  const [editing,start]=useState<Item|null>(null)
@@ -90,6 +90,7 @@ export default function Party(){
  },[])
  const picker=useRef<HTMLDialogElement>(null)
  const confirmDelete=useRef<HTMLDialogElement>(null)
+ const totalsDialog=useRef<HTMLDialogElement>(null)
  const [target,setTarget]=useState<Item|null>(null)
  const afterPick=useRef<((name:string)=>void)|null>(null)
  function pick(next?: (name:string)=>void){
@@ -226,8 +227,10 @@ export default function Party(){
    </div>
   </article>
  })}
- {!status&&<Totals items={list} me={me}/>}
- <footer><button className="jump" onClick={()=>document.getElementById('totals')?.scrollIntoView({behavior:'smooth'})} disabled={!!status}>花费汇总</button><button className="primary" onClick={()=>me?open():pick(name=>open(undefined,name))}>＋ 添加准备事项</button></footer>
+ <dialog ref={totalsDialog} aria-label="全员花费" onClick={e=>{if(e.target===totalsDialog.current)totalsDialog.current?.close()}}>
+  <Totals items={list} me={me} onClose={()=>totalsDialog.current?.close()}/>
+ </dialog>
+ <footer><button className="jump" onClick={()=>totalsDialog.current?.showModal()} disabled={!!status}>花费汇总</button><button className="primary" onClick={()=>me?open():pick(name=>open(undefined,name))}>＋ 添加准备事项</button></footer>
  <dialog ref={dialog} onClose={()=>edit(null)}>
  {draft&&<form onSubmit={event=>{event.preventDefault();send('save',draft,new FormData(event.currentTarget))}}>
  <div className="row"><strong>{draft.id?'编辑事项':'添加准备事项'}</strong><button type="button" disabled={busy} onClick={()=>dialog.current?.close()}>取消</button></div>
