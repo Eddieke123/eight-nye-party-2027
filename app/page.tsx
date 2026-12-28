@@ -161,8 +161,41 @@ export default function Party(){
  const visible=list.filter(i=>filter==='全部'||filter===i.category)
  return <main>
  <header><button className="identity" aria-haspopup="dialog" onClick={()=>pick()}>{me||"选昵称"} ﹀</button><div className="year">2026 ✦ 2027</div>
- <div className="crew" aria-label="八人跨年局成员">
-  {[1,2,3,4,5,6,7,8].map(n=><img key={n} className="head" src={'/heads/h'+n+'.webp'} alt="" style={{animationDelay:(-(n*0.27)).toFixed(2)+'s'}}/>)}
+ <div className="chase" aria-label="八人狂奔追车跨年">
+  <div className="track">
+   <div className="runners">
+    {[
+     {n:1,c:'#ff6b6b'},{n:2,c:'#ff9f43'},{n:3,c:'#edff79'},{n:4,c:'#5eead4'},
+     {n:5,c:'#60a5fa'},{n:6,c:'#f472b6'},{n:7,c:'#a78bfa'},{n:8,c:'#34d399'}
+    ].map(({n,c})=><div className="runner" key={n} style={{['--d' as string]:(-(n*0.09)).toFixed(2)+'s'}}>
+     <img className="rhead" src={'/heads/h'+n+'.webp?v=2'} alt=""/>
+     <svg className="rbody" viewBox="0 0 36 34" aria-hidden="true">
+      <g className="limb armB"><path d="M18 6 L10 15" stroke="#231c3d" strokeWidth="3.2" strokeLinecap="round"/></g>
+      <g className="limb legB"><path d="M18 19 L11 29 L6 28" fill="none" stroke="#231c3d" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"/></g>
+      <rect x="13" y="4" width="10" height="15" rx="4.5" fill={c} stroke="#231c3d" strokeWidth="1.8"/>
+      <g className="limb legA"><path d="M18 19 L25 28 L31 27" fill="none" stroke="#231c3d" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"/></g>
+      <g className="limb armA"><path d="M18 6 L27 12" stroke="#231c3d" strokeWidth="3.2" strokeLinecap="round"/></g>
+     </svg>
+    </div>)}
+   </div>
+   <div className="carWrap" aria-hidden="true">
+    <span className="puff p1"/><span className="puff p2"/><span className="puff p3"/>
+    <svg className="carSvg" viewBox="0 0 74 44">
+     <path d="M67 24 L74 20 L74 30 Z" fill="#fef08a" opacity=".65"/>
+     <g className="carChassis">
+      <path d="M8 24 L15 11 Q17 8 22 8 L44 8 Q49 8 52 12 L59 21 L66 23 Q69 24 69 28 L69 33 Q69 35 66 35 L9 35 Q6 35 6 32 L6 27 Q6 24 8 24 Z" fill="#ff5a4e" stroke="#231c3d" strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M18 20 L22 12 L34 12 L34 20 Z" fill="#bfefff" stroke="#231c3d" strokeWidth="1.6" strokeLinejoin="round"/>
+      <path d="M38 20 L38 12 L47 12 L53 20 Z" fill="#bfefff" stroke="#231c3d" strokeWidth="1.6" strokeLinejoin="round"/>
+      <rect x="64" y="24" width="4.5" height="5" rx="1.5" fill="#fef08a"/>
+      <rect x="6" y="25" width="3.5" height="5" rx="1" fill="#ffd166"/>
+      <rect x="2" y="31" width="5" height="3" rx="1" fill="#4b4466"/>
+     </g>
+     <g className="wheel" transform="translate(19 35)"><g className="wspin"><circle r="6.5" fill="#231c3d"/><circle r="3" fill="#e5e0f5"/><path d="M-4 0H4M0 -4V4" stroke="#231c3d" strokeWidth="1.4"/></g></g>
+     <g className="wheel" transform="translate(55 35)"><g className="wspin"><circle r="6.5" fill="#231c3d"/><circle r="3" fill="#e5e0f5"/><path d="M-4 0H4M0 -4V4" stroke="#231c3d" strokeWidth="1.4"/></g></g>
+    </svg>
+   </div>
+  </div>
+  <div className="road" aria-hidden="true"><div className="dashes"/></div>
  </div>
  <div className="sky" aria-hidden="true">
    {[0,1,2].map(id=><div className="burst" key={id}>

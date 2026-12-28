@@ -98,21 +98,38 @@ footer{display:flex;gap:9px}
 #totals p,#totals small{font-size:14px;color:#6b627c}
 #totals b{min-width:30%;text-align:right}
 #totals span{flex:1}
-.crew{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;align-items:end;margin:14px -4px 12px;position:relative;z-index:1}
-.head{width:100%;aspect-ratio:1/1;display:block;border-radius:50%;filter:drop-shadow(0 3px 5px #2e1d5c40);transform-origin:50% 88%;animation:headBob 1.7s ease-in-out infinite alternate;will-change:transform;transition:scale .15s}
-.head:nth-child(even){animation-name:headBobAlt;animation-duration:1.9s}
-.head:active{scale:1.18}
-@keyframes headBob{
- 0%{transform:rotate(-8deg) translateY(0)}
- 50%{transform:rotate(1deg) translateY(-3px)}
- 100%{transform:rotate(8deg) translateY(0)}
-}
-@keyframes headBobAlt{
- 0%{transform:rotate(8deg) translateY(-1px)}
- 50%{transform:rotate(-1deg) translateY(-4px)}
- 100%{transform:rotate(-8deg) translateY(0)}
-}
-@media(prefers-reduced-motion:reduce){.head{animation:none}}
-@media(max-width:380px){.crew{gap:2px;margin:12px -6px 10px}}
+.chase{position:relative;margin:10px -18px 8px;padding:6px 10px 0;z-index:1;overflow:hidden}
+.track{display:flex;align-items:flex-end;justify-content:space-between;gap:2px;position:relative;z-index:2;padding-bottom:2px}
+.runners{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;flex:1;align-items:end;min-width:0}
+.runner{display:flex;flex-direction:column;align-items:center;position:relative;transform:skewX(-7deg);animation:runBounce .34s ease-in-out infinite alternate;animation-delay:var(--d);will-change:transform}
+.rhead{width:100%;max-width:48px;aspect-ratio:1/1;border-radius:50%;display:block;position:relative;z-index:2;margin-bottom:-6px;filter:drop-shadow(0 2px 3px #2e1d5c45);transform-origin:50% 85%;animation:crazyHead .38s ease-in-out infinite alternate;animation-delay:var(--d);transition:scale .15s}
+.runner:active .rhead{scale:1.25}
+.rbody{width:88%;max-width:38px;height:auto;overflow:visible;display:block}
+.limb{transform-box:fill-box;will-change:transform}
+.legA{transform-origin:50% 8%;animation:legSwingA .28s ease-in-out infinite alternate;animation-delay:var(--d)}
+.legB{transform-origin:50% 8%;animation:legSwingB .28s ease-in-out infinite alternate;animation-delay:var(--d)}
+.armA{transform-origin:15% 15%;animation:armSwingA .28s ease-in-out infinite alternate;animation-delay:var(--d)}
+.armB{transform-origin:85% 15%;animation:armSwingB .28s ease-in-out infinite alternate;animation-delay:var(--d)}
+.carWrap{position:relative;width:clamp(58px,16vw,84px);flex-shrink:0;margin-left:4px;margin-bottom:-2px}
+.carSvg{width:100%;height:auto;display:block;overflow:visible}
+.carChassis{animation:carVibe .22s ease-in-out infinite alternate;transform-origin:50% 80%}
+.wspin{transform-box:fill-box;transform-origin:center;animation:wheelSpin .24s linear infinite}
+.puff{position:absolute;left:-4px;bottom:8px;width:9px;height:9px;border-radius:50%;background:#fffdf8cc;pointer-events:none;animation:exhaust .66s ease-out infinite}
+.puff.p2{animation-delay:-.22s;width:7px;height:7px;bottom:11px}
+.puff.p3{animation-delay:-.44s;width:11px;height:11px;bottom:6px}
+.road{position:relative;height:15px;margin:-4px -10px 0;background:#292344;border-top:2px solid #4d4276;overflow:hidden;z-index:1}
+.dashes{position:absolute;left:0;right:-44px;top:6px;height:3px;background:repeating-linear-gradient(90deg,#edff79 0 18px,transparent 18px 36px);animation:roadMove .32s linear infinite;will-change:transform}
+@keyframes runBounce{0%{transform:skewX(-8deg) translateY(0)}100%{transform:skewX(-12deg) translateY(-5px)}}
+@keyframes crazyHead{0%{transform:rotate(-13deg)}100%{transform:rotate(14deg)}}
+@keyframes legSwingA{0%{transform:rotate(-42deg)}100%{transform:rotate(42deg)}}
+@keyframes legSwingB{0%{transform:rotate(42deg)}100%{transform:rotate(-42deg)}}
+@keyframes armSwingA{0%{transform:rotate(-48deg)}100%{transform:rotate(38deg)}}
+@keyframes armSwingB{0%{transform:rotate(40deg)}100%{transform:rotate(-45deg)}}
+@keyframes carVibe{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(-2.2px) rotate(-1.2deg)}}
+@keyframes wheelSpin{to{transform:rotate(360deg)}}
+@keyframes exhaust{0%{transform:translate(0,0) scale(.5);opacity:.9}100%{transform:translate(-26px,-10px) scale(1.65);opacity:0}}
+@keyframes roadMove{0%{transform:translateX(0)}100%{transform:translateX(-36px)}}
+@media(prefers-reduced-motion:reduce){.runner,.rhead,.limb,.carChassis,.wspin,.puff,.dashes{animation:none}}
+@media(max-width:380px){.chase{padding:6px 4px 0}.carWrap{margin-left:2px}}
 .mine{background:#f0eaff;border-radius:8px}
 @media(max-width:400px){.voteBar button{font-size:12px}.voteBar .actions{gap:3px}.voteBar{gap:4px}}
