@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 body{margin:0;background:#18152e;color:#232039;font:16px/1.5 system-ui,sans-serif}
-main{max-width:620px;padding:16px 14px 125px;margin:auto}
+main{max-width:620px;padding:16px 14px 180px;margin:auto}
 header,article,dialog{border-radius:22px;background:#fffdf8;padding:18px;margin-bottom:14px;overflow-wrap:anywhere}
 header{background:#c4afff;position:relative;overflow:hidden;padding:12px 18px 0;isolation:isolate}
 .year{font-weight:900;letter-spacing:3px}
@@ -28,7 +28,7 @@ article img{width:100%;max-height:310px;object-fit:contain;border-radius:14px}
 .no,.votes .no{background:#ffd7d2;color:#922d23}
 .actions{margin-top:12px}
 .actions>*{flex:1;min-width:0}
-footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(620px,100%);background:#18152ef5;padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
+footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(620px,100%);background:#18152ef5;padding:12px 16px calc(62px + env(safe-area-inset-bottom))}
 .primary{width:100%;padding:15px;font-size:17px}
 dialog{margin:auto;width:min(440px,94%);border:none;color:inherit;max-height:90vh}
 dialog::backdrop,.lightbox{background:#080618dc}
