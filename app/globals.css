@@ -98,5 +98,21 @@ footer{display:flex;gap:9px}
 #totals p,#totals small{font-size:14px;color:#6b627c}
 #totals b{min-width:30%;text-align:right}
 #totals span{flex:1}
+.crew{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;align-items:end;margin:14px -4px 12px;position:relative;z-index:1}
+.head{width:100%;aspect-ratio:1/1;display:block;border-radius:50%;filter:drop-shadow(0 3px 5px #2e1d5c40);transform-origin:50% 88%;animation:headBob 1.7s ease-in-out infinite alternate;will-change:transform;transition:scale .15s}
+.head:nth-child(even){animation-name:headBobAlt;animation-duration:1.9s}
+.head:active{scale:1.18}
+@keyframes headBob{
+ 0%{transform:rotate(-8deg) translateY(0)}
+ 50%{transform:rotate(1deg) translateY(-3px)}
+ 100%{transform:rotate(8deg) translateY(0)}
+}
+@keyframes headBobAlt{
+ 0%{transform:rotate(8deg) translateY(-1px)}
+ 50%{transform:rotate(-1deg) translateY(-4px)}
+ 100%{transform:rotate(-8deg) translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){.head{animation:none}}
+@media(max-width:380px){.crew{gap:2px;margin:12px -6px 10px}}
 .mine{background:#f0eaff;border-radius:8px}
 @media(max-width:400px){.voteBar button{font-size:12px}.voteBar .actions{gap:3px}.voteBar{gap:4px}}

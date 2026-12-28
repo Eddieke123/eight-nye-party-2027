@@ -161,7 +161,9 @@ export default function Party(){
  const visible=list.filter(i=>filter==='全部'||filter===i.category)
  return <main>
  <header><button className="identity" aria-haspopup="dialog" onClick={()=>pick()}>{me||"选昵称"} ﹀</button><div className="year">2026 ✦ 2027</div>
- <h1>八人跨年局</h1>
+ <div className="crew" aria-label="八人跨年局成员">
+  {[1,2,3,4,5,6,7,8].map(n=><img key={n} className="head" src={'/heads/h'+n+'.webp'} alt="" style={{animationDelay:(-(n*0.27)).toFixed(2)+'s'}}/>)}
+ </div>
  <div className="sky" aria-hidden="true">
    {[0,1,2].map(id=><div className="burst" key={id}>
     {Array.from({length:16},(_,i)=><i key={i} style={{transform:'rotate('+i*22.5+'deg)'}}/>)}
